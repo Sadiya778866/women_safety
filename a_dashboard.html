@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+body{margin:0;font-family:Arial;background:#f4f6f9;}
+.sidebar{width:250px;height:100vh;background:#d63384;position:fixed;color:white;}
+.sidebar h2{text-align:center;padding:20px 0;}
+.sidebar a{display:block;padding:15px;color:white;text-decoration:none;}
+.sidebar a:hover{background:#b0256a;}
+.main{margin-left:250px;padding:20px;}
+.header{display:flex;justify-content:space-between;background:white;padding:15px;border-radius:8px;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:20px;}
+.card{background:white;padding:20px;border-radius:10px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+.card i{font-size:28px;color:#d63384;}
+.table-container{margin-top:30px;background:white;padding:20px;border-radius:10px;}
+table{width:100%;border-collapse:collapse;}
+th,td{padding:12px;border-bottom:1px solid #ddd;}
+th{background:#f8d7e8;}
+.status-pending{color:orange;font-weight:bold;}
+.status-resolved{color:green;font-weight:bold;}
+}</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="{% url 'main:a_dashboard' %}"><i class="fa fa-home"></i> Dashboard</a>
+    <a href="/admin/auth/user/"><i class="fa fa-users"></i> Manage Users</a>
+    <a href="{% url 'main:all_complaints' %}"><i class="fa fa-file-alt"></i> Complaints</a>
+</div>
+
+<div class="main">
+
+<div class="header">
+<h3>Welcome, {{ request.user.username }} 👋</h3>
+</div>
+
+<div class="cards">
+<div class="card"><i class="fa fa-users"></i><h2>{{ total_users }}</h2><p>Total Users</p></div>
+<div class="card"><i class="fa fa-file-alt"></i><h2>{{ total_complaints }}</h2><p>Total Complaints</p></div>
+<div class="card"><i class="fa fa-clock"></i><h2>{{ pending_complaints }}</h2><p>Pending</p></div>
+<div class="card"><i class="fa fa-check-circle"></i><h2>{{ resolved_complaints }}</h2><p>Resolved</p></div>
+<div class="card"><i class="fa fa-bell"></i><h2>{{ sos_count }}</h2><p>SOS Alerts</p></div>
+</div>
+
+<div class="table-container">
+<h3>Recent Complaints</h3>
+<table>
+<tr>
+<th>ID</th>
+<th>User</th>
+<th>Title</th>
+<th>Status</th>
+</tr>
+
+{% for complaint in complaints %}
+<tr>
+    <td>{{ complaint.title }}</td>
+    <td>{{ complaint.user.username }}</td>
+    <td>{{ complaint.status }}</td>
+
+    <td>
+        <form method="POST" action="{% url 'main:update_status' complaint.id %}">
+            {% csrf_token %}
+            <select name="status">
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+            <button type="submit">Update</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+</div>
+</body>
+</html>

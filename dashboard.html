@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Women Safety Dashboard</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #8e0038, #c2185b);
+    }
+
+    .top-header {
+      background: white;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .top-header h2 {
+      margin: 0;
+      color: #b30059;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 40px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      font-size: 16px;
+      font-weight: bold;
+      color: #b30059;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .yellow { background: #fff9c4; }
+    .pink { background: #f8bbd0; }
+    .green { background: #c8e6c9; }
+    .mint { background: #b2dfdb; }
+    .rose { background: #fce4ec; }
+    .lightyellow { background: #fffde7; }
+
+    @media (max-width: 768px) {
+      .dashboard {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="top-header">
+  <h2>Women Safety & Rights Portal</h2>
+</header>
+
+<section class="dashboard">
+
+  <div class="card yellow" onclick="location.href='{{ url_for('rights') }}'">
+    <img src="{{ url_for('static', filename='images/rights.jpg') }}" alt="Rights">
+    <p>Know Your Rights</p>
+  </div>
+
+  <div class="card pink">
+    <img src="{{ url_for('static', filename='images/help.png') }}" alt="Helpline">
+    <p>24×7 Helpline<br><b>181</b></p>
+  </div>
+
+  <div class="card green" onclick="location.href='{{ url_for('complaint') }}'">
+    <img src="{{ url_for('static', filename='images/complaint.jpg') }}" alt="Complaint">
+    <p>Register Complaint</p>
+  </div>
+
+  <div class="card mint" onclick="location.href='{{ url_for('commission') }}'">
+    <img src="{{ url_for('static', filename='images/commission.jpg') }}" alt="State">
+    <p>State Women Commissions</p>
+  </div>
+
+  <div class="card rose">
+    <img src="{{ url_for('static', filename='images/shebox.webp') }}" alt="She Box">
+    <p>Sexual Harassment<br>(SHe-Box)</p>
+  </div>
+
+  <div class="card lightyellow">
+    <img src="{{ url_for('static', filename='images/other.webp') }}" alt="Support">
+    <p>Other Helplines</p>
+  </div>
+
+</section>
+
+</body>
+</html>

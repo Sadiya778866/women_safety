@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Track Complaint</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#fff0f5;
+}
+
+.box{
+width:500px;
+margin:auto;
+margin-top:50px;
+background:white;
+padding:30px;
+border-radius:8px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+color:#b30059;
+}
+
+.status{
+font-size:18px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Complaint Details</h2>
+
+<p><b>Title:</b> {{ complaint.title }}</p>
+
+<p><b>Description:</b> {{ complaint.description }}</p>
+
+<p><b>Date Submitted:</b> {{ complaint.created_at }}</p>
+
+<p class="status">
+<b>Status:</b> {{ complaint.status }}
+</p>
+
+{% if complaint.admin_reply %}
+<p><b>Admin Reply:</b> {{ complaint.admin_reply }}</p>
+{% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - All Complaints</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f9f9ff, #ffe6f2);
+        }
+
+        /* HEADER */
+        .header {
+            background: #b30059;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 95%;
+            margin: 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #b30059;
+            margin-bottom: 35px;
+            font-size: 30px;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 18px;
+        }
+
+        thead {
+            background: linear-gradient(90deg, #b30059, #ff4da6);
+            color: white;
+        }
+
+        th {
+            padding: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 18px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background-color: #fff0f5;
+            transition: 0.3s;
+        }
+
+        /* STATUS BADGES */
+        .status {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .resolved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        /* BUTTON */
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: #b30059;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #800040;
+        }
+
+        /* RESPONSIVE */
+        @media screen and (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    SAFEHER ADMIN PANEL
+</div>
+
+<div class="container">
+
+    <h2>All Registered Complaints</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Complaint Title</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Date Submitted</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for complaint in complaints %}
+            <tr>
+                <td>{{ complaint.user.username }}</td>
+                <td>{{ complaint.title }}</td>
+                <td>{{ complaint.description }}</td>
+                <td>
+                    {% if complaint.status == "Pending" %}
+                        <span class="status pending">{{ complaint.status }}</span>
+                    {% else %}
+                        <span class="status resolved">{{ complaint.status }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ complaint.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <center>
+        <a href="{% url 'main:a_dashboard' %}" class="back-btn">⬅ Back to Dashboard</a>
+    </center>
+
+</div>
+
+</body>
+</html>
